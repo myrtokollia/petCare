@@ -1,15 +1,7 @@
 package gr.hua.dit.petCare.core.model;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Index;
-import jakarta.persistence.Table;
-import jakarta.persistence.UniqueConstraint;
+import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
 import org.hibernate.annotations.CreationTimestamp;
 import java.time.Instant;
 import java.time.LocalDateTime;
@@ -57,11 +49,15 @@ import java.time.LocalDateTime;
         @Column(name = "apt_status", nullable = false, length = 100)
         private String aptStatus;
 
-        @Column(name = "first_name", nullable = false, length = 100)
-        private String firstName;
+        @NotNull
+        @ManyToOne(fetch = FetchType.LAZY, optional = false)
+        @JoinColumn(name = "id", nullable = false, foreignKey = @ForeignKey(name = "fk_ticket_student"))
+        private User owner;
 
-        @Column(name = "last_name", nullable = false, length = 100)
-        private String lastName;
+        @NotNull
+        @ManyToOne(fetch = FetchType.LAZY, optional = false)
+        @JoinColumn(name = "id", nullable = false, foreignKey = @ForeignKey(name = "fk_ticket_student"))
+        private User vet;
 
         @CreationTimestamp
         @Column(name = "created_at", nullable = false, updatable = false)
