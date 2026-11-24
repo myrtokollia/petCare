@@ -20,11 +20,7 @@ import java.time.Instant;
 )
 //gamo
 public class Pet {
-    /* public String pName;
-     public String pType;
-     public String pGender;
-     public String pAge;
-     public String pWeight;*/
+
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     @Column(name = "id")
