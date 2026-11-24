@@ -18,7 +18,7 @@ import java.time.Instant;
                 @Index(name = "idx_pet_last_name", columnList = "pet_last_name")
         }
 )
-
+//gamo
 public class Pet {
     /* public String pName;
      public String pType;
