@@ -81,8 +81,6 @@ import java.time.LocalDateTime;
                       LocalDateTime aptDate,
                       Instant createdAt) {
             this.id = id;
-            this.firstName = firstName;
-            this.lastName = lastName;
             this.purpose = purpose;
             this.aptStatus = aptStatus;
             this.emailAddress = emailAddress;
