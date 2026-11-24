@@ -24,7 +24,7 @@ import java.time.LocalDateTime;
                     @UniqueConstraint(name = "uk_time", columnNames = "time"),
                     @UniqueConstraint(name = "purpose", columnNames = "purpose"),
                     @UniqueConstraint(name = "uk_person_mobile_phone_number", columnNames = "mobile_phone_number")
-            }*/,
+            }*/
             indexes = {
                     @Index(name ="status", columnList = "status"),
                     @Index(name = "idx_person_last_name", columnList = "last_name")
@@ -172,4 +172,4 @@ import java.time.LocalDateTime;
     }
 
 
-}
+
