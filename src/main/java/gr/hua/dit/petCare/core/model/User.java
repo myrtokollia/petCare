@@ -15,16 +15,16 @@ import org.hibernate.annotations.CreationTimestamp;
 import java.time.Instant;
 
 /**
- * Person entity.
+ * User entity.
  */
 @Entity
 @Table(
-        name = "person",
-        uniqueConstraints = {
+        name = "user",
+       /* uniqueConstraints = {
                 @UniqueConstraint(name = "uk_person_hua_id", columnNames = "hua_id"),
                 @UniqueConstraint(name = "uk_person_email_address", columnNames = "email_address"),
                 @UniqueConstraint(name = "uk_person_mobile_phone_number", columnNames = "mobile_phone_number")
-        },
+        },*/
         indexes = {
                 @Index(name = "idx_person_type", columnList = "type"),
                 @Index(name = "idx_person_last_name", columnList = "last_name")
@@ -36,9 +36,6 @@ public class User {
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     @Column(name = "id")
     private Long id;
-
-    @Column(name = "hua_id", nullable = false, length = 20)
-    private String huaId;
 
     @Column(name = "first_name", nullable = false, length = 100)
     private String firstName;
@@ -54,7 +51,7 @@ public class User {
 
     @Enumerated(EnumType.STRING)
     @Column(name = "type", nullable = false, length = 20)
-    private PersonType type;
+    private UserType type;
 
     @Column(name = "password_hash", nullable = false, length = 255)
     private String passwordHash;
@@ -63,20 +60,18 @@ public class User {
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
-    public Person() {
+    public User() {
     }
 
-    public Person(Long id,
-                  String huaId,
+    public User(Long id,
                   String firstName,
                   String lastName,
                   String mobilePhoneNumber,
                   String emailAddress,
-                  PersonType type,
+                  UserType type,
                   String passwordHash,
                   Instant createdAt) {
         this.id = id;
-        this.huaId = huaId;
         this.firstName = firstName;
         this.lastName = lastName;
         this.mobilePhoneNumber = mobilePhoneNumber;
@@ -92,14 +87,6 @@ public class User {
 
     public void setId(Long id) {
         this.id = id;
-    }
-
-    public String getHuaId() {
-        return huaId;
-    }
-
-    public void setHuaId(String huaId) {
-        this.huaId = huaId;
     }
 
     public String getFirstName() {
@@ -134,11 +121,11 @@ public class User {
         this.emailAddress = emailAddress;
     }
 
-    public PersonType getType() {
+    public UserType getType() {
         return type;
     }
 
-    public void setType(PersonType type) {
+    public void setType(UserType type) {
         this.type = type;
     }
 
@@ -162,7 +149,7 @@ public class User {
     public String toString() {
         return "Person{" +
                 "id=" + id +
-                ", huaId='" + huaId + '\'' +
+                 '\'' +
                 ", type=" + type +
                 '}';
     }
