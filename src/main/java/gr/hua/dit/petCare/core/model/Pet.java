@@ -59,17 +59,15 @@ public class Pet {
                String petId,
                String petName,
                String petLastName,
-               String ownerMobilePhoneNumber,
-               String ownerEmailAddress,
+               User owner,
                UserType type,
                String passwordHash,
                Instant createdAt) {
+        this.owner = owner;
         this.id = id;
         this.petId = petId;
         this.petName = petName;
         this.petLastName = petLastName;
-        this.ownerMobilePhoneNumber = ownerMobilePhoneNumber;
-        this.ownerEmailAddress = ownerEmailAddress;
         this.type = type;
         this.passwordHash = passwordHash;
         this.createdAt = createdAt;
@@ -107,20 +105,12 @@ public class Pet {
         this.petLastName = petLastName;
     }
 
-    public String getOwnerMobilePhoneNumber() {
-        return ownerMobilePhoneNumber;
+    public void setOwner(User owner) {
+        this.owner = owner;
     }
 
-    public void setOwnerMobilePhoneNumber(String ownerMobilePhoneNumber) {
-        this.ownerMobilePhoneNumber = ownerMobilePhoneNumber;
-    }
-
-    public String getOwnerEmailAddress() {
-        return ownerEmailAddress;
-    }
-
-    public void setOwnerEmailAddress(String ownerEmailAddress) {
-        this.ownerEmailAddress = ownerEmailAddress;
+    public User getOwner() {
+        return owner;
     }
 
     public UserType getType() {
