@@ -54,7 +54,7 @@ public class User {
 
     @Enumerated(EnumType.STRING)
     @Column(name = "type", nullable = false, length = 20)
-    private PersonType type;
+    private UserType type;
 
     @Column(name = "password_hash", nullable = false, length = 255)
     private String passwordHash;
@@ -63,16 +63,16 @@ public class User {
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
-    public Person() {
+    public User() {
     }
 
-    public Person(Long id,
+    public User(Long id,
                   String huaId,
                   String firstName,
                   String lastName,
                   String mobilePhoneNumber,
                   String emailAddress,
-                  PersonType type,
+                  UserType type,
                   String passwordHash,
                   Instant createdAt) {
         this.id = id;
@@ -134,11 +134,11 @@ public class User {
         this.emailAddress = emailAddress;
     }
 
-    public PersonType getType() {
+    public UserType getType() {
         return type;
     }
 
-    public void setType(PersonType type) {
+    public void setType(UserType type) {
         this.type = type;
     }
 

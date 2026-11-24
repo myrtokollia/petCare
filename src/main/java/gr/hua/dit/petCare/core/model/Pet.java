@@ -20,15 +20,15 @@ import java.time.Instant;
 )
 
 public class Pet {
-   /* public String pName;
-    public String pType;
-    public String pGender;
-    public String pAge;
-    public String pWeight;*/
-   @Id
-   @GeneratedValue(strategy = GenerationType.SEQUENCE)
-   @Column(name = "id")
-   private Long id;
+    /* public String pName;
+     public String pType;
+     public String pGender;
+     public String pAge;
+     public String pWeight;*/
+    @Id
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
+    @Column(name = "id")
+    private Long id;
 
     @Column(name = "pet_id", nullable = false, length = 20)
     private String petId;
@@ -60,14 +60,14 @@ public class Pet {
     }
 
     public Pet(Long id,
-                  String petId,
-                  String petName,
-                  String petLastName,
-                  String ownerMobilePhoneNumber,
-                  String ownerEmailAddress,
-                  UserType type,
-                  String passwordHash,
-                  Instant createdAt) {
+               String petId,
+               String petName,
+               String petLastName,
+               String ownerMobilePhoneNumber,
+               String ownerEmailAddress,
+               UserType type,
+               String passwordHash,
+               Instant createdAt) {
         this.id = id;
         this.petId = petId;
         this.petName = petName;
