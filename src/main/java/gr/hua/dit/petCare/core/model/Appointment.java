@@ -15,6 +15,7 @@ import java.time.Instant;
 import java.time.LocalDateTime;
 
 
+
     @Entity
     @Table(
             name = "appointment",
@@ -42,7 +43,7 @@ import java.time.LocalDateTime;
     //    private LocalDateTime date = ;
 
         @Column(name = "purpose", nullable = false, length = 100)
-        private String purpose;//jkjkjkjkjkjkjkjkjkjkjkjk
+        private String purpose;//
 
         @Column(name = "message", nullable = false, length = 100)
         private String message;
@@ -66,6 +67,10 @@ import java.time.LocalDateTime;
         @Column(name = "created_at", nullable = false, updatable = false)
         private Instant createdAt;
 
+        @CreationTimestamp
+        @Column(name = "apt_date", nullable = false)
+        private LocalDateTime aptDate;
+
         public Appointment() {
         }
 
@@ -77,6 +82,7 @@ import java.time.LocalDateTime;
                       String emailAddress,
                       String message,
                       String petName,
+                      LocalDateTime aptDate,
                       Instant createdAt) {
             this.id = id;
             this.firstName = firstName;
@@ -87,6 +93,7 @@ import java.time.LocalDateTime;
             this.message = message;
             this.petName = petName;
             this.createdAt = createdAt;
+            this.aptDate = aptDate;
         }
 
         public Long getId() {
@@ -161,12 +168,24 @@ import java.time.LocalDateTime;
             this.createdAt = createdAt;
         }
 
+        public LocalDateTime getAptDate() {
+            return aptDate;
+        }
+
+        public void setAptDate(LocalDateTime aptDate) {
+            this.aptDate = aptDate;
+        }
+
         @Override
         public String toString() {
             return "Appointment{"+
                         "id=" + id +
                         ",status=" + aptStatus +
-                        ", pet_name=" + petName +
+                        ",pet_name=" + petName +
+                        ",apt date=" + aptDate +
+                        ",apt purpose=" + purpose +
+                        ",apt message=" + message +
+
                         '}';
             }
     }
