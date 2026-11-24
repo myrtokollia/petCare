@@ -20,11 +20,11 @@ import java.time.Instant;
 @Entity
 @Table(
         name = "person",
-        uniqueConstraints = {
+        /*uniqueConstraints = {
                 @UniqueConstraint(name = "uk_person_hua_id", columnNames = "hua_id"),
                 @UniqueConstraint(name = "uk_person_email_address", columnNames = "email_address"),
                 @UniqueConstraint(name = "uk_person_mobile_phone_number", columnNames = "mobile_phone_number")
-        },
+        },*/
         indexes = {
                 @Index(name = "idx_person_type", columnList = "type"),
                 @Index(name = "idx_person_last_name", columnList = "last_name")
@@ -36,9 +36,6 @@ public class User {
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     @Column(name = "id")
     private Long id;
-
-    @Column(name = "hua_id", nullable = false, length = 20)
-    private String huaId;
 
     @Column(name = "first_name", nullable = false, length = 100)
     private String firstName;
@@ -67,16 +64,15 @@ public class User {
     }
 
     public User(Long id,
-                  String huaId,
-                  String firstName,
-                  String lastName,
-                  String mobilePhoneNumber,
-                  String emailAddress,
-                  UserType type,
-                  String passwordHash,
-                  Instant createdAt) {
+                String huaId,
+                String firstName,
+                String lastName,
+                String mobilePhoneNumber,
+                String emailAddress,
+                UserType type,
+                String passwordHash,
+                Instant createdAt) {
         this.id = id;
-        this.huaId = huaId;
         this.firstName = firstName;
         this.lastName = lastName;
         this.mobilePhoneNumber = mobilePhoneNumber;
@@ -94,13 +90,6 @@ public class User {
         this.id = id;
     }
 
-    public String getHuaId() {
-        return huaId;
-    }
-
-    public void setHuaId(String huaId) {
-        this.huaId = huaId;
-    }
 
     public String getFirstName() {
         return firstName;
@@ -162,9 +151,8 @@ public class User {
     public String toString() {
         return "Person{" +
                 "id=" + id +
-                ", huaId='" + huaId + '\'' +
+                ", huaId='" + '\'' +
                 ", type=" + type +
                 '}';
     }
 }
-
