@@ -17,14 +17,14 @@ import java.time.LocalDateTime;
 
     @Entity
     @Table(
-            name = "appointment"
+            name = "appointment",
      /*       uniqueConstraints = {
                    @UniqueConstraint(name = "uk_person_hua_id", columnNames = "hua_id"),
                     @UniqueConstraint(name = "uk_date", columnNames = "date"),
                     @UniqueConstraint(name = "uk_time", columnNames = "time"),
                     @UniqueConstraint(name = "purpose", columnNames = "purpose"),
                     @UniqueConstraint(name = "uk_person_mobile_phone_number", columnNames = "mobile_phone_number")
-            },*/
+            }*/,
             indexes = {
                     @Index(name ="status", columnList = "status"),
                     @Index(name = "idx_person_last_name", columnList = "last_name")
