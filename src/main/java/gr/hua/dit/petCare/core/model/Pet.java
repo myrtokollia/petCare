@@ -38,7 +38,7 @@ public class Pet {
 
     @NotNull
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "owner_id", nullable = false, foreignKey = @ForeignKey(name = "fk_ticket_student"))
+    @JoinColumn(name = "id", nullable = false, foreignKey = @ForeignKey(name = "fk_ticket_student"))
     private User owner;
 
     @Enumerated(EnumType.STRING)
