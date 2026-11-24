@@ -1,6 +1,7 @@
 package gr.hua.dit.petCare.core.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
 import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.Instant;
@@ -35,11 +36,10 @@ public class Pet {
     @Column(name = "pet_last_name", nullable = false, length = 100)
     private String petLastName;
 
-    @Column(name = "owner_mobile_phone_number", nullable = false, length = 18)
-    private String ownerMobilePhoneNumber; // E164
-
-    @Column(name = "owner_email_address", nullable = false, length = 100)
-    private String ownerEmailAddress;
+    @NotNull
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "owner_id", nullable = false, foreignKey = @ForeignKey(name = "fk_ticket_student"))
+    private User owner;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "type", nullable = false, length = 20)
