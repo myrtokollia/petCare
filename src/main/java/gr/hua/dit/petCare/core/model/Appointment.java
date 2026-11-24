@@ -24,11 +24,11 @@ import java.time.LocalDateTime;
                     @UniqueConstraint(name = "uk_time", columnNames = "time"),
                     @UniqueConstraint(name = "purpose", columnNames = "purpose"),
                     @UniqueConstraint(name = "uk_person_mobile_phone_number", columnNames = "mobile_phone_number")
-            },
+            },*/
             indexes = {
-                    @Index(name = "idx_person_type", columnList = "type"),
+                    @Index(name ="status", columnList = "status"),
                     @Index(name = "idx_person_last_name", columnList = "last_name")
-            } */
+            }
     )
     public class Appointment {
 
@@ -38,8 +38,8 @@ import java.time.LocalDateTime;
         @Column(name = "id")
         private Long id;
 
-        @Column(name = "date", nullable = false, length = 20)
-        private LocalDateTime date = ;
+  //      @Column(name = "date", nullable = false, length = 20)
+    //    private LocalDateTime date = ;
 
         @Column(name = "purpose", nullable = false, length = 100)
         private String purpose;//jkjkjkjkjkjkjkjkjkjkjkjk
@@ -62,13 +62,14 @@ import java.time.LocalDateTime;
         @Column(name = "last_name", nullable = false, length = 100)
         private String lastName;
 
-
+        @CreationTimestamp
+        @Column(name = "created_at", nullable = false, updatable = false)
+        private Instant createdAt;
 
         public Appointment() {
         }
 
         public Appointment(Long id,
-                      LocalDateTime date,
                       String firstName,
                       String lastName,
                       String purpose,
@@ -78,13 +79,13 @@ import java.time.LocalDateTime;
                       String petName,
                       Instant createdAt) {
             this.id = id;
-            this.huaId = huaId;
             this.firstName = firstName;
             this.lastName = lastName;
-            this.mobilePhoneNumber = mobilePhoneNumber;
+            this.purpose = purpose;
+            this.aptStatus = aptStatus;
             this.emailAddress = emailAddress;
-            this.type = type;
-            this.passwordHash = passwordHash;
+            this.message = message;
+            this.petName = petName;
             this.createdAt = createdAt;
         }
 
@@ -96,12 +97,44 @@ import java.time.LocalDateTime;
             this.id = id;
         }
 
-        public String getHuaId() {
-            return huaId;
+        public String getPurpose() {
+            return purpose;
         }
 
-        public void setHuaId(String huaId) {
-            this.huaId = huaId;
+        public void setPurpose(String purpose) {
+            this.purpose = purpose;
+        }
+
+        public String getMessage() {
+            return message;
+        }
+
+        public void setMessage(String message) {
+            this.message = message;
+        }
+
+        public String getPetName() {
+            return petName;
+        }
+
+        public void setPetName(String petName) {
+            this.petName = petName;
+        }
+
+        public String getEmailAddress() {
+            return emailAddress;
+        }
+
+        public void setEmailAddress(String emailAddress) {
+            this.emailAddress = emailAddress;
+        }
+
+        public String getAptStatus() {
+            return aptStatus;
+        }
+
+        public void setAptStatus(String aptStatus) {
+            this.aptStatus = aptStatus;
         }
 
         public String getFirstName() {
@@ -120,38 +153,6 @@ import java.time.LocalDateTime;
             this.lastName = lastName;
         }
 
-        public String getMobilePhoneNumber() {
-            return mobilePhoneNumber;
-        }
-
-        public void setMobilePhoneNumber(String mobilePhoneNumber) {
-            this.mobilePhoneNumber = mobilePhoneNumber;
-        }
-
-        public String getEmailAddress() {
-            return emailAddress;
-        }
-
-        public void setEmailAddress(String emailAddress) {
-            this.emailAddress = emailAddress;
-        }
-
-        public PersonType getType() {
-            return type;
-        }
-
-        public void setType(PersonType type) {
-            this.type = type;
-        }
-
-        public String getPasswordHash() {
-            return passwordHash;
-        }
-
-        public void setPasswordHash(String passwordHash) {
-            this.passwordHash = passwordHash;
-        }
-
         public Instant getCreatedAt() {
             return createdAt;
         }
@@ -162,12 +163,12 @@ import java.time.LocalDateTime;
 
         @Override
         public String toString() {
-            return "Person{" +
-                    "id=" + id +
-                    ", huaId='" + huaId + '\'' +
-                    ", type=" + type +
-                    '}';
-        }
+            return "Appointment{"+
+                        "id=" + id +
+                        ",status=" + aptStatus +
+                        ", pet_name=" + petName +
+                        '}';
+            }
     }
 
 
