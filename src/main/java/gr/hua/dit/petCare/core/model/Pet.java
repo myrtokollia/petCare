@@ -3,6 +3,17 @@ package gr.hua.dit.petCare.core.model;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import org.hibernate.annotations.CreationTimestamp;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Index;
+import jakarta.persistence.Table;
+import jakarta.persistence.UniqueConstraint;
+import java.time.Instant;
 
 import java.time.Instant;
 
@@ -11,8 +22,6 @@ import java.time.Instant;
         name = "pet",
         uniqueConstraints = {
                 @UniqueConstraint(name = "uk_pet_id", columnNames = "pet_id"),
-                @UniqueConstraint(name = "uk_owner_email_address", columnNames = "owner_email_address"),
-                @UniqueConstraint(name = "uk_owner_mobile_phone_number", columnNames = "owner_mobile_phone_number")
         },
         indexes = {
                 @Index(name = "idx_pet_type", columnList = "type"),
@@ -24,11 +33,8 @@ public class Pet {
 
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
-    @Column(name = "id")
-    private Long id;
-
-    @Column(name = "pet_id", nullable = false, length = 20)
-    private String petId;
+    @Column(name = "pet_id")
+    private Long petId;
 
     @Column(name = "pet_name", nullable = false, length = 100)
     private String petName;
@@ -36,17 +42,12 @@ public class Pet {
     @Column(name = "pet_last_name", nullable = false, length = 100)
     private String petLastName;
 
-    @NotNull
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "id", nullable = false, foreignKey = @ForeignKey(name = "fk_ticket_student"))
+    @JoinColumn(name = "user_id", nullable = false, foreignKey = @ForeignKey(name = "fk_pet_owner"))
     private User owner;
 
-    @Enumerated(EnumType.STRING)
     @Column(name = "type", nullable = false, length = 20)
-    private UserType type;
-
-    @Column(name = "password_hash", nullable = false, length = 255)
-    private String passwordHash;
+    private String type;
 
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)
@@ -55,37 +56,27 @@ public class Pet {
     public Pet() {
     }
 
-    public Pet(Long id,
-               String petId,
-               String petName,
-               String petLastName,
-               User owner,
-               UserType type,
-               String passwordHash,
-               Instant createdAt) {
+    public Pet(
+            Long petId,
+            String petName,
+            String petLastName,
+            User owner,
+            String type,
+            Instant createdAt) {
         this.owner = owner;
-        this.id = id;
         this.petId = petId;
         this.petName = petName;
         this.petLastName = petLastName;
         this.type = type;
-        this.passwordHash = passwordHash;
         this.createdAt = createdAt;
     }
 
-    public Long getId() {
-        return id;
-    }
 
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public String getPetId() {
+    public Long getPetId() {
         return petId;
     }
 
-    public void setPetId(String huaId) {
+    public void setPetId(Long petId) {
         this.petId = petId;
     }
 
@@ -93,7 +84,7 @@ public class Pet {
         return petName;
     }
 
-    public void setPetName(String firstName) {
+    public void setPetName(String petName) {
         this.petName = petName;
     }
 
@@ -113,20 +104,12 @@ public class Pet {
         return owner;
     }
 
-    public UserType getType() {
+    public String getType() {
         return type;
     }
 
-    public void setType(UserType type) {
+    public void setType(String type) {
         this.type = type;
-    }
-
-    public String getPasswordHash() {
-        return passwordHash;
-    }
-
-    public void setPasswordHash(String passwordHash) {
-        this.passwordHash = passwordHash;
     }
 
     public Instant getCreatedAt() {
@@ -140,7 +123,7 @@ public class Pet {
     @Override
     public String toString() {
         return "Pet{" +
-                "id=" + id +
+                "id=" + petId+
                 ", petId='" + petId + '\'' +
                 ", type=" + type +
                 '}';
