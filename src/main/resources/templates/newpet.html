@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Add new pet</title>
+</head>
+
+<body>
+
+<header>
+    <h1>Pet Care <small>/ Add new pet</small></h1>
+</header>
+
+<!-- NEW PET FORM -->
+<form th:action="@{/newpet}" method="post" th:object="${pet}">
+
+    <div class="mb-3">
+        <label class="form-label">Pet type:</label>
+
+        <select th:field="*{type}" class="form-select" required>
+            <option value="">Select pet type</option>
+            <option value="DOG">Dog</option>
+            <option value="CAT">Cat</option>
+            <option value="RABBIT">Rabbit</option>
+            <option value="BIRD">Bird</option>
+            <option value="OTHER">Other</option>
+        </select>
+
+        <div class="text-danger small mt-1"
+             th:if="${#fields.hasErrors('type')}"
+             th:errors="*{type}">
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Pet Name</label>
+
+        <input type="text"
+               th:field="*{petName}"
+               class="form-control"
+               placeholder="Enter pet name"
+               required />
+
+        <div class="text-danger small mt-1"
+             th:if="${#fields.hasErrors('petName')}"
+             th:errors="*{petName}">
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Pet Last Name</label>
+
+        <input type="text"
+               th:field="*{petLastName}"
+               class="form-control"
+               placeholder="Enter pet last name"
+               required />
+
+        <div class="text-danger small mt-1"
+             th:if="${#fields.hasErrors('petLastName')}"
+             th:errors="*{petLastName}">
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Age</label>
+
+        <input type="number"
+               th:field="*{age}"
+               class="form-control"
+               min="0"
+               required />
+
+        <div class="text-danger small mt-1"
+             th:if="${#fields.hasErrors('age')}"
+             th:errors="*{age}">
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Weight (kg)</label>
+
+        <input type="number"
+               th:field="*{weight}"
+               class="form-control"
+               min="0"
+               step="0.01"
+               required />
+
+        <div class="text-danger small mt-1"
+             th:if="${#fields.hasErrors('weight')}"
+             th:errors="*{weight}">
+        </div>
+    </div>
+
+    <div class="mb-4">
+        <button type="submit" class="btn btn-primary">
+            Submit
+        </button>
+    </div>
+
+</form>
+
+</body>
+</html>

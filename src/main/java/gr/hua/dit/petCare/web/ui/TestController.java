@@ -43,7 +43,9 @@ public class TestController {
         pet.setPetId(null);
         pet.setPetName("Tade");
         pet.setPetLastName("Tade");
-        pet.setType("Cat");
+        pet.setAge(10);
+        pet.setWeight(5.200);
+        pet.setType(PetType.CAT);
         pet = this.petRepository.save(pet);
 
         Appointment apt = new Appointment();
