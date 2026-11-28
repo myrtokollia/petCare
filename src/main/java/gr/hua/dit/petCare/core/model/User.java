@@ -64,7 +64,6 @@ public class User {
     }
 
     public User(Long id,
-                String huaId,
                 String firstName,
                 String lastName,
                 String mobilePhoneNumber,
@@ -151,7 +150,6 @@ public class User {
     public String toString() {
         return "Person{" +
                 "id=" + id +
-                ", huaId='" + '\'' +
                 ", type=" + type +
                 '}';
     }
