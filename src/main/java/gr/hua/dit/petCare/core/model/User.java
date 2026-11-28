@@ -1,6 +1,5 @@
 package gr.hua.dit.petCare.core.model;
 
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -15,19 +14,18 @@ import org.hibernate.annotations.CreationTimestamp;
 import java.time.Instant;
 
 /**
- * Person entity.
+ * User entity.
  */
 @Entity
 @Table(
-        name = "person",
-        /*uniqueConstraints = {
-                @UniqueConstraint(name = "uk_person_hua_id", columnNames = "hua_id"),
-                @UniqueConstraint(name = "uk_person_email_address", columnNames = "email_address"),
-                @UniqueConstraint(name = "uk_person_mobile_phone_number", columnNames = "mobile_phone_number")
-        },*/
+        name = "users",
+        uniqueConstraints = {
+                @UniqueConstraint(name = "uk_user_email_address", columnNames = "email_address"),
+                @UniqueConstraint(name = "uk_user_mobile_phone_number", columnNames = "mobile_phone_number")
+        },
         indexes = {
-                @Index(name = "idx_person_type", columnList = "type"),
-                @Index(name = "idx_person_last_name", columnList = "last_name")
+                @Index(name = "idx_user_type", columnList = "type"),
+                @Index(name = "idx_user_last_name", columnList = "last_name")
         }
 )
 public class User {
@@ -89,7 +87,6 @@ public class User {
         this.id = id;
     }
 
-
     public String getFirstName() {
         return firstName;
     }
@@ -148,7 +145,7 @@ public class User {
 
     @Override
     public String toString() {
-        return "Person{" +
+        return "User{" +
                 "id=" + id +
                 ", type=" + type +
                 '}';
