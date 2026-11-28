@@ -1,5 +1,6 @@
 package gr.hua.dit.petCare.core.repository;
 
+import gr.hua.dit.petCare.core.model.Appointment;
 import gr.hua.dit.petCare.core.model.Pet;
 import gr.hua.dit.petCare.core.model.User;
 import gr.hua.dit.petCare.core.model.UserType;
@@ -11,5 +12,6 @@ import java.util.Optional;
 
 @Repository
 public interface PetRepository extends JpaRepository<Pet, Long> {
-
+    List<Pet> findByOwnerId(Long ownerId);
+    List<Pet> findByPetId(Long petId);
 }

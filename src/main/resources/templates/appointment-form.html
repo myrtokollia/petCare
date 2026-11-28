@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>New Appointment - PetCare</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body class="container mt-5 mb-5">
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <h2>Book a Veterinary Appointment</h2>
+
+        <form th:action="@{/appointment/new}" th:object="${appointment}" method="post">
+
+            <h5 class="mt-4">Owner Details</h5>
+            <div class="mb-3">
+                <label class="form-label">First Name</label>
+                <input type="text" class="form-control" th:field="*{pet.owner.firstName}" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Last Name</label>
+                <input type="text" class="form-control" th:field="*{pet.owner.lastName}" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Email Address</label>
+                <input type="email" class="form-control" th:field="*{pet.owner.emailAddress}" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Mobile Phone</label>
+                <input type="text" class="form-control" th:field="*{pet.owner.mobilePhoneNumber}" required>
+            </div>
+
+            <h5 class="mt-4">Pet Details</h5>
+            <div class="mb-3">
+                <label class="form-label">Pet Name</label>
+                <input type="text" class="form-control" th:field="*{pet.petName}" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Pet Type (e.g. Dog, Cat)</label>
+                <input type="text" class="form-control" th:field="*{pet.type}" required>
+            </div>
+
+            <h5 class="mt-4">Appointment Details</h5>
+            <div class="mb-3">
+                <label class="form-label">Purpose of Visit</label>
+                <input type="text" class="form-control" th:field="*{purpose}" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Message / Notes</label>
+                <textarea class="form-control" th:field="*{message}" required></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Appointment Date & Time</label>
+                <input type="datetime-local" class="form-control" th:field="*{aptDate}" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Submit Appointment</button>
+            <a th:href="@{/}" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+</body>
+</html>

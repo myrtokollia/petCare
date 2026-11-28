@@ -27,8 +27,8 @@ import jakarta.persistence.Table;
                        @UniqueConstraint(name = "uk_person_mobile_phone_number", columnNames = "mobile_phone_number")
                }*/
         indexes = {
-                @Index(name ="status", columnList = "status"),
-                @Index(name = "idx_person_last_name", columnList = "last_name")
+                @Index(name ="apt_status", columnList = "aptStatus"),
+                @Index(name = "apt_id", columnList = "apt_id")
         }
 )
 public class Appointment {
@@ -39,15 +39,11 @@ public class Appointment {
     @Column(name = "apt_id")
     private Long aptId;
 
-    //      @Column(name = "date", nullable = false, length = 20)
-    //    private LocalDateTime date = ;
-
     @Column(name = "purpose", nullable = false, length = 100)
     private String purpose;//
 
     @Column(name = "message", nullable = false, length = 100)
     private String message;
-
 
     @Column(name = "apt_status", nullable = false, length = 100)
     private AptStatus aptStatus;
@@ -56,9 +52,12 @@ public class Appointment {
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
-    @CreationTimestamp
     @Column(name = "apt_date", nullable = false)
     private LocalDateTime aptDate;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = true)
+    @JoinColumn(name = "owner_id", nullable = true, foreignKey = @ForeignKey(name = "fk_appointment_owner"))
+    private User owner;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(referencedColumnName = "pet_id", nullable = false, foreignKey = @ForeignKey(name = "fk_pet_apt"))
