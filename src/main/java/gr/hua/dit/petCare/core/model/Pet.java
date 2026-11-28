@@ -42,12 +42,18 @@ public class Pet {
     @Column(name = "pet_last_name", nullable = false, length = 100)
     private String petLastName;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "user_id", nullable = false, foreignKey = @ForeignKey(name = "fk_pet_owner"))
+    @Column(name = "age", nullable = true, length = 3)
+    private int age;
+
+    @Column(name = "weight", nullable = true, length = 10)
+    private double weight;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = true)
+    @JoinColumn(name = "user_id", nullable = true, foreignKey = @ForeignKey(name = "fk_pet_owner"))
     private User owner;
 
     @Column(name = "type", nullable = false, length = 20)
-    private String type;
+    private PetType type;
 
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)
@@ -60,13 +66,17 @@ public class Pet {
             Long petId,
             String petName,
             String petLastName,
+            int age,
+            double weight,
             User owner,
-            String type,
+            PetType type,
             Instant createdAt) {
         this.owner = owner;
         this.petId = petId;
         this.petName = petName;
         this.petLastName = petLastName;
+        this.age = age;
+        this.weight = weight;
         this.type = type;
         this.createdAt = createdAt;
     }
@@ -92,6 +102,14 @@ public class Pet {
         return petLastName;
     }
 
+    public int getAge() {
+        return age;
+    }
+
+    public void setAge(int age) {
+        this.age = age;
+    }
+
     public void setPetLastName(String petLastName) {
         this.petLastName = petLastName;
     }
@@ -104,11 +122,19 @@ public class Pet {
         return owner;
     }
 
-    public String getType() {
+    public PetType getType() {
         return type;
     }
 
-    public void setType(String type) {
+    public double getWeight() {
+        return weight;
+    }
+
+    public void setWeight(double weight) {
+        this.weight = weight;
+    }
+
+    public void setType(PetType type) {
         this.type = type;
     }
 
@@ -123,9 +149,12 @@ public class Pet {
     @Override
     public String toString() {
         return "Pet{" +
-                "id=" + petId+
                 ", petId='" + petId + '\'' +
+                ", name=" + petName +
+                ", lastname=" + petLastName +
                 ", type=" + type +
+                ", weight=" + weight +
+                ", age=" + age +
                 '}';
     }
 
