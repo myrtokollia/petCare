@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Pet Care</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+
+<body class="container mt-5">
+
+<div class="text-center">
+    <h1>Pet Care - Login</h1>
+    <p class="lead">Login to your account</p>
+</div>
+<div class="mt-4 mx-auto" style="max-width: 400px;">
+    <form th:action="@{/login}" method="post">
+        <div class="text-centre mb-3" th:if="${message}">
+            <p class="text-primary" th:text="${message}"</p>
+        </div>
+        <div class="mb-3">
+            <p class="text-danger" th:text="${error}"></p>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input name="username" type="text" class="form-control form-control-lg" required autofocus>
+        </div>
+        <div class="mb-4">
+            <label class="form-label">Password</label>
+            <input name="password" type="password" class="form-control form-control-lg" required>
+        </div>
+        <div class="mb-3">
+            <button type="submit" class="btn btn-primary btn-lg w-100">Login</button>
+        </div>
+        <div class="text-center">
+            <p><a th:href="@{/register}">Dont have an account? Register</a></p>
+            <p><a th:href="@{/}" class="text-muted">Homepage</a></p>
+        </div>
+    </form>
+</div>

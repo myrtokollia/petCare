@@ -14,5 +14,9 @@ public class HomePageController {
         } */
         return "homepage";
     }
+    @GetMapping("/login")
+    public String showLoginForm(){
+        return "login";
+    }
 
 }
