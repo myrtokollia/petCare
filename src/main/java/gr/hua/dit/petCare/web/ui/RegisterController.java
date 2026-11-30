@@ -37,7 +37,10 @@ public class RegisterController {
             return "register";
         }
 
+        System.out.println(user.toString());
+        user = this.userRepository.save(user);
+        System.out.println(user.toString());
         userRepository.save(user);
-        return "redirect:/";
+        return "redirect:/login";
     }
 }

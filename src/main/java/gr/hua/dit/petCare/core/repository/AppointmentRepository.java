@@ -12,7 +12,5 @@ import java.util.Optional;
 
 @Repository
 public interface AppointmentRepository extends JpaRepository<Appointment, Long> {
-    List<Appointment> findByOwnerId(Long ownerId);
-    List<Appointment> findByPet_PetId(Long petId);
 
 }

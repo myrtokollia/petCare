@@ -22,7 +22,7 @@ public class PetController {
     public String showRegistrationForm(final Model model) {
 
         model.addAttribute("pet",
-                new Pet(null, "", "", 0, 0.0, null, null, null));
+                new Pet());
 
         return "newpet";
     }
