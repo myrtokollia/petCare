@@ -24,11 +24,10 @@
 
                     <select th:field="*{type}" class="form-select" required>
                         <option value="">Select pet type</option>
-                        <option value="DOG">Dog</option>
-                        <option value="CAT">Cat</option>
-                        <option value="RABBIT">Rabbit</option>
-                        <option value="BIRD">Bird</option>
-                        <option value="OTHER">Other</option>
+                        <option th:each="t : ${T(gr.hua.dit.petCare.core.model.PetType).values()}"
+                                th:value="${t}"
+                                th:text="${#strings.capitalize(#strings.toLowerCase(t))}">
+                        </option>
                     </select>
 
                     <div class="text-danger small mt-1"

@@ -29,7 +29,18 @@
 
             <div class="mb-3">
                 <label class="form-label">Purpose of Visit</label>
-                <input type="text" class="form-control" th:field="*{purpose}" required>
+                <select class="form-select" th:field="*{purpose}" required>
+                    <option value="">Select purpose...</option>
+                    <option th:each="p : ${T(gr.hua.dit.petCare.core.model.AptPurpose).values()}"
+                            th:value="${p}"
+                            th:text="${#strings.capitalize(#strings.toLowerCase(p))}">
+                    </option>
+                </select>
+
+                <div class="text-danger small mt-1"
+                     th:if="${#fields.hasErrors('purpose')}"
+                     th:errors="*{purpose}">
+                </div>
             </div>
 
             <div class="mb-3">
