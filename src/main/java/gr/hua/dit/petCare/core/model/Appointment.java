@@ -55,12 +55,13 @@ public class Appointment {
     @Column(name = "apt_date", nullable = false)
     private LocalDateTime aptDate;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = true)
-    @JoinColumn(name = "owner_id", nullable = true, foreignKey = @ForeignKey(name = "fk_appointment_owner"))
-    private User owner;
+    //@ManyToOne(fetch = FetchType.LAZY, optional = true)
+    //@JoinColumn(name = "owner_id", nullable = true, foreignKey = @ForeignKey(name = "fk_appointment_owner"))
+    //private User owner;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(referencedColumnName = "pet_id", nullable = false, foreignKey = @ForeignKey(name = "fk_pet_apt"))
+    //ΝΑ ΤΟ ΑΛΛΑΞΟΥΜΕ!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+    @ManyToOne(fetch = FetchType.LAZY, optional = true)
+    @JoinColumn(referencedColumnName = "pet_id", nullable = true, foreignKey = @ForeignKey(name = "fk_pet_apt"))
     private Pet pet;
 
     public Appointment() {
@@ -142,7 +143,6 @@ public class Appointment {
         return "Appointment{"+
                 "id=" + aptId+
                 ",status=" + aptStatus +
-                ",pet_name=" + pet.getPetName() +
                 ",apt date=" + aptDate +
                 ",apt purpose=" + purpose +
                 ",apt message=" + message +

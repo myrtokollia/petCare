@@ -18,47 +18,25 @@ import org.springframework.web.bind.annotation.PostMapping;
 public class AppointmentController {
 
     private final AppointmentRepository appointmentRepository;
-    private final PetRepository petRepository;
-    private final UserRepository userRepository;
 
-    public AppointmentController(AppointmentRepository appointmentRepository,
-                                 PetRepository petRepository,
-                                 UserRepository userRepository) {
+    public AppointmentController(AppointmentRepository appointmentRepository) {
         this.appointmentRepository = appointmentRepository;
-        this.petRepository = petRepository;
-        this.userRepository = userRepository;
     }
 
     @GetMapping("/appointment/new")
     public String showAppointmentForm(Model model) {
-        Appointment appointment = new Appointment();
-        Pet pet = new Pet();
-        pet.setOwner(new User());
-        appointment.setPet(pet);
+        model.addAttribute("pet",
+                model.addAttribute("appointment",new Appointment()));
 
-        model.addAttribute("appointment", appointment);
         return "appointment-form";
     }
 
     @PostMapping("/appointment/new")
-    public String saveAppointment(@ModelAttribute("appointment") Appointment appointment) {
-        Pet pet = appointment.getPet();
-        User owner = pet.getOwner();
-
-        // 1. Συμπλήρωση υποχρεωτικών πεδίων του User και αποθήκευση
-        owner.setType(UserType.OWNER);
-        owner.setPasswordHash("guest_user"); // Υποχρεωτικό στη βάση (nullable = false)
-        User savedOwner = userRepository.save(owner);
-
-        // 2. Συμπλήρωση υποχρεωτικών πεδίων του Pet και αποθήκευση
-        pet.setOwner(savedOwner);
-        pet.setPetLastName(savedOwner.getLastName()); // Παίρνει το επώνυμο του ιδιοκτήτη
-        Pet savedPet = petRepository.save(pet);
-
-        // 3. Σύνδεση με το Appointment και αποθήκευση
-        appointment.setPet(savedPet);
+    public String saveAppointment(@ModelAttribute("appointment") Appointment appointment, final Model model) {
         appointment.setAptStatus(AptStatus.PENDING);
-        appointmentRepository.save(appointment);
+        appointment = this.appointmentRepository.save(appointment);
+        System.out.println(appointment.toString());
+        model.addAttribute("appointment",appointment);
 
         return "redirect:/?success";
     }
