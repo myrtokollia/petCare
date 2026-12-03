@@ -48,7 +48,7 @@ public class TestController {
         pet.setType(PetType.CAT);
         pet = this.petRepository.save(pet);
 
-        Appointment apt = new Appointment();
+        /*Appointment apt = new Appointment();
         apt.setPet(pet);
         apt.setAptDate(LocalDateTime.now());
         apt.setId(null);
@@ -56,9 +56,9 @@ public class TestController {
         apt.setMessage("...");
         apt.setAptStatus(AptStatus.PENDING);
         apt.setCreatedAt(Instant.now());
-        apt= this.aptRepository.save(apt);
+        apt= this.aptRepository.save(apt);*/
 
-        return user.toString() + pet.toString() + apt.toString();
+        return user.toString() + pet.toString();
 
     }
 

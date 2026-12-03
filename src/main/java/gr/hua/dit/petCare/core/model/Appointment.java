@@ -3,8 +3,14 @@ package gr.hua.dit.petCare.core.model;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import org.hibernate.annotations.CreationTimestamp;
+
+import java.sql.Time;
 import java.time.Instant;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+import java.util.Date;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -14,6 +20,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Index;
 import jakarta.persistence.Table;
+import org.springframework.format.datetime.DateFormatter;
 
 
 @Entity
@@ -31,7 +38,8 @@ import jakarta.persistence.Table;
                 @Index(name = "apt_id", columnList = "apt_id")
         }
 )
-public class Appointment {
+public class
+Appointment {
 
 
     @Id
@@ -53,7 +61,11 @@ public class Appointment {
     private Instant createdAt;
 
     @Column(name = "apt_date", nullable = false)
-    private LocalDateTime aptDate;
+    private LocalDate aptDate;
+
+    @Column(name = "apt_time", nullable = false)
+    private LocalTime aptTime;
+
 
     //@ManyToOne(fetch = FetchType.LAZY, optional = true)
     //@JoinColumn(name = "owner_id", nullable = true, foreignKey = @ForeignKey(name = "fk_appointment_owner"))
@@ -72,7 +84,8 @@ public class Appointment {
                        String purpose,
                        AptStatus aptStatus,
                        String message,
-                       LocalDateTime aptDate,
+                       LocalDate aptDate,
+                       LocalTime aptTime,
                        Instant createdAt) {
         this.aptId = aptId;
         this.purpose = purpose;
@@ -80,6 +93,7 @@ public class Appointment {
         this.message = message;
         this.createdAt = createdAt;
         this.aptDate = aptDate;
+        this.aptTime = aptTime;
     }
 
     public void setPet(Pet pet) {
@@ -130,13 +144,35 @@ public class Appointment {
         this.createdAt = createdAt;
     }
 
-    public LocalDateTime getAptDate() {
+    public Long getAptId() {
+        return aptId;
+    }
+
+    public void setAptId(Long aptId) {
+        this.aptId = aptId;
+    }
+
+    public LocalDate getAptDate() {
         return aptDate;
     }
 
-    public void setAptDate(LocalDateTime aptDate) {
+    public void setAptDate(LocalDate aptDate) {
         this.aptDate = aptDate;
     }
+
+    public LocalTime getAptTime() {
+        return aptTime;
+    }
+
+    public void setAptTime(LocalTime aptTime) {
+        this.aptTime = aptTime;
+    }
+
+    public LocalDateTime getDateAndTime (){
+        return LocalDateTime.of(aptDate,aptTime);
+    }
+
+    //public DateTimeFormatter getDateAndTime{ }
 
     @Override
     public String toString() {
