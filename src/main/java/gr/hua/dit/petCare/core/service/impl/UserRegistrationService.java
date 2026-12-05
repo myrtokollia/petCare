@@ -2,31 +2,29 @@ package gr.hua.dit.petCare.core.service.impl;
 
 import gr.hua.dit.petCare.core.model.User;
 import gr.hua.dit.petCare.core.repository.UserRepository;
-import gr.hua.dit.petCare.core.service.UserRegistationService;
+import gr.hua.dit.petCare.core.service.mapper.UserMapper;
 import gr.hua.dit.petCare.core.service.model.UserRegistrationRequest;
+import gr.hua.dit.petCare.core.service.model.UserRegistrationResult;
 import gr.hua.dit.petCare.core.service.model.UserView;
 import gr.hua.dit.petCare.core.model.UserType;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
 @Service
-public final class UserRegistrationService implements UserRegistationService {
+public final class UserRegistrationService implements gr.hua.dit.petCare.core.service.UserRegistrationService {
 
     private final UserRepository userRepository;
+    private final UserMapper userMapper;
 
-
-    public UserRegistrationService(final UserRepository userRepository){
+    public UserRegistrationService(final UserRepository userRepository, final UserMapper userMapper){
         if (userRepository == null) throw new NullPointerException();
+        if (userMapper == null) throw new NullPointerException();
         this.userRepository = userRepository;
+        this.userMapper = userMapper;
     }
 
-    @Override
-    public List<User> getusers() {
-        return List.of();
-    }
 
     @Override
-    public UserView userRegistation(final UserRegistrationRequest registrationRequest) {
+    public UserRegistrationResult userRegistation(final UserRegistrationRequest registrationRequest) {
         if (registrationRequest == null) throw new NullPointerException();
         final UserType type = registrationRequest.type();
         final String firstName = registrationRequest.firstName();
@@ -35,6 +33,10 @@ public final class UserRegistrationService implements UserRegistationService {
         final String mobilePhoneNumber = registrationRequest.mobilePhoneNumber();
         final String rawPassword = registrationRequest.rawPassword();
 
+        /* ΕΔΩ ΜΠΑΙΝΟΥΝ ΠΑΡΑΜΕΤΡΟΙ
+            if (!emailAddress.endsWith("@gmail.com")) {
+            return UserRegistrationResult.fail("Not valid email");
+        }*/
         User user = new User();
         user.setId(null);
         user.setType(type);
@@ -47,8 +49,8 @@ public final class UserRegistrationService implements UserRegistationService {
 
         user = this.userRepository.save(user);
 
-        final UserView userView = null;
+        final UserView userView = this.userMapper.convertUserToUserView(user);
 
-        return userView;
+        return UserRegistrationResult.success(userView);
     }
 }
