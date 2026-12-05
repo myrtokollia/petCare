@@ -20,12 +20,8 @@ import java.time.Instant;
 @Entity
 @Table(
         name = "pet",
-        uniqueConstraints = {
-                @UniqueConstraint(name = "uk_pet_id", columnNames = "pet_id"),
-        },
         indexes = {
-                @Index(name = "idx_pet_type", columnList = "type"),
-                @Index(name = "idx_pet_last_name", columnList = "pet_last_name")
+                @Index(name = "idx_pet_owner", columnList = "user_id")
         }
 )
 //gamo

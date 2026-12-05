@@ -26,16 +26,12 @@ import org.springframework.format.datetime.DateFormatter;
 @Entity
 @Table(
         name = "appointment",
-        /*       uniqueConstraints = {
-                      @UniqueConstraint(name = "uk_person_hua_id", columnNames = "hua_id"),
-                       @UniqueConstraint(name = "uk_date", columnNames = "date"),
-                       @UniqueConstraint(name = "uk_time", columnNames = "time"),
-                       @UniqueConstraint(name = "purpose", columnNames = "purpose"),
-                       @UniqueConstraint(name = "uk_person_mobile_phone_number", columnNames = "mobile_phone_number")
-               }*/
+               uniqueConstraints = {
+                       @UniqueConstraint(name = "uk_date_time", columnNames = {"apt_date", "apt_time"}),
+               },
         indexes = {
-                @Index(name ="apt_status", columnList = "aptStatus"),
-                @Index(name = "apt_id", columnList = "apt_id")
+                @Index(name ="apt_status", columnList = "apt_status"),
+                @Index(name = "apt_date", columnList = "apt_date")
         }
 )
 public class
