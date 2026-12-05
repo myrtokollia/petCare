@@ -4,6 +4,8 @@ import gr.hua.dit.petCare.core.model.UserType;
 import gr.hua.dit.petCare.core.service.UserRegistrationService;
 import gr.hua.dit.petCare.core.service.model.UserRegistrationRequest;
 import gr.hua.dit.petCare.core.service.model.UserRegistrationResult;
+import org.springframework.security.authentication.AnonymousAuthenticationToken;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -22,13 +24,23 @@ public class RegisterController {
     }
 
     @GetMapping
-    public String showRegisterForm(Model model) {
-        model.addAttribute("registrationRequest", new UserRegistrationRequest(UserType.OWNER,"","","","",""));
+    public String showRegistrationForm(
+            final Authentication authentication,
+            final Model model
+    ) {
+        if (authentication != null && (authentication.isAuthenticated() && !(authentication instanceof AnonymousAuthenticationToken))) {
+            return "redirect:/mainpage";
+        }
+
+        // Initial data for the form.
+        final UserRegistrationRequest personRegistrationRequest = new UserRegistrationRequest(UserType.OWNER, "", "", "", "", "");
+        model.addAttribute("registrationRequest", personRegistrationRequest);
+
         return "register";
     }
 
     @PostMapping
-    public String registerUser(@ModelAttribute("registrationRequest") UserRegistrationRequest registrationRequest, final Model model) {
+    public String registerUser(final Authentication authentication, @ModelAttribute("registrationRequest") UserRegistrationRequest registrationRequest, final Model model) {
 
         final UserRegistrationResult registrationResult = this.userRegistrationService.userRegistation(registrationRequest);
 
@@ -43,11 +55,17 @@ public class RegisterController {
             return "register";
         }*/
 
+        if (authentication != null && (authentication.isAuthenticated() && !(authentication instanceof AnonymousAuthenticationToken))) {
+            return "redirect:/mainpage"; // already logged in.
+        }
+
         if(registrationResult.created()){
             return "redirect:/login";
         }
-        model.addAttribute("createdUserRequest", registrationRequest);
+
+        model.addAttribute("registrationRequest", registrationRequest);
         model.addAttribute("errorMessage",registrationResult.reason());
+
         return "register";
     }
 }

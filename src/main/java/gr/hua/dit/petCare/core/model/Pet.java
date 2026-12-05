@@ -151,6 +151,7 @@ public class Pet {
                 ", type=" + type +
                 ", weight=" + weight +
                 ", age=" + age +
+                ", owner" + owner.getFirstName() +
                 '}';
     }
 

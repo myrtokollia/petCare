@@ -10,8 +10,14 @@
     <h1>Main Page</h1>
     <p class="lead">Veterinary Appointment & Pet Management System</p>
     <div class="mt-4">
+        <div class="mb-4">
+            <a th:href="@{/mainpage.html}" th:text="'Logged in as: ' + ${me.emailAddress()} + ' (' + ${me.type()} + ')'"></a>
+        </div>
         <a th:href="@{/appointment/new}" class="btn btn-primary btn-lg">Book an Appointment</a><br><br>
         <a th:href="@{/newpet}" class="btn btn-primary btn-lg">Add new pet</a>
+        <form th:action="@{/logout}" method="post" class="mt-3">
+            <button type="submit" class="btn btn-secondary">Logout</button>
+        </form>
     </div>
 </div>
 </body>

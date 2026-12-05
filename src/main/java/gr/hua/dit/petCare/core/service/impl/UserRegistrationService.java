@@ -7,19 +7,23 @@ import gr.hua.dit.petCare.core.service.model.UserRegistrationRequest;
 import gr.hua.dit.petCare.core.service.model.UserRegistrationResult;
 import gr.hua.dit.petCare.core.service.model.UserView;
 import gr.hua.dit.petCare.core.model.UserType;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Service
 public final class UserRegistrationService implements gr.hua.dit.petCare.core.service.UserRegistrationService {
 
+    private final PasswordEncoder passwordEncoder;
     private final UserRepository userRepository;
     private final UserMapper userMapper;
 
-    public UserRegistrationService(final UserRepository userRepository, final UserMapper userMapper){
+    public UserRegistrationService(final PasswordEncoder passwordEncoder,final UserRepository userRepository, final UserMapper userMapper){
         if (userRepository == null) throw new NullPointerException();
         if (userMapper == null) throw new NullPointerException();
+        if (passwordEncoder == null) throw new NullPointerException();
         this.userRepository = userRepository;
         this.userMapper = userMapper;
+        this.passwordEncoder = passwordEncoder;
     }
 
 
@@ -37,6 +41,7 @@ public final class UserRegistrationService implements gr.hua.dit.petCare.core.se
             if (!emailAddress.endsWith("@gmail.com")) {
             return UserRegistrationResult.fail("Not valid email");
         }*/
+        final String hashedPassword = this.passwordEncoder.encode(rawPassword);
         User user = new User();
         user.setId(null);
         user.setType(type);
@@ -44,7 +49,7 @@ public final class UserRegistrationService implements gr.hua.dit.petCare.core.se
         user.setLastName(lastName);
         user.setEmailAddress(emailAddress);
         user.setMobilePhoneNumber(mobilePhoneNumber);
-        user.setPasswordHash(rawPassword);
+        user.setPasswordHash(hashedPassword);
         user.setCreatedAt(null);
 
         user = this.userRepository.save(user);
