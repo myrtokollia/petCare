@@ -1,7 +1,11 @@
 package gr.hua.dit.petCare.web.ui;
 
 import gr.hua.dit.petCare.core.model.User;
+import gr.hua.dit.petCare.core.model.UserType;
 import gr.hua.dit.petCare.core.repository.UserRepository;
+import gr.hua.dit.petCare.core.service.UserRegistationService;
+import gr.hua.dit.petCare.core.service.model.UserRegistrationRequest;
+import gr.hua.dit.petCare.core.service.model.UserView;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -13,21 +17,24 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @RequestMapping("/register")
 public class RegisterController {
 
-    private final UserRepository userRepository;
+    private final UserRegistationService  userRegistationService;
 
-    public RegisterController(UserRepository userRepository) {
-        this.userRepository = userRepository;
+    public RegisterController(UserRegistationService userRegistationService) {
+        this. userRegistationService =  userRegistationService;
     }
 
     @GetMapping
     public String showRegisterForm(Model model) {
-        model.addAttribute("user", new User());
+        model.addAttribute("registrationRequest", new UserRegistrationRequest(UserType.OWNER,"","","","",""));
         return "register";
     }
 
     @PostMapping
-    public String registerUser(@ModelAttribute("user") User user, Model model) {
-        if (userRepository.existsByEmailAddressIgnoreCase(user.getEmailAddress())) {
+    public String registerUser(@ModelAttribute("registrationRequest") UserRegistrationRequest registrationRequest, final Model model) {
+
+        final UserView userview = this.userRegistationService.userRegistation(registrationRequest);
+
+        /*if (userRepository.existsByEmailAddressIgnoreCase(user.getEmailAddress())) {
             model.addAttribute("errorMessage", "An account with this email already exists.");
             return "register";
         }
@@ -35,12 +42,8 @@ public class RegisterController {
         if (userRepository.existsByMobilePhoneNumber(user.getMobilePhoneNumber())) {
             model.addAttribute("errorMessage", "An account with this mobile phone number already exists.");
             return "register";
-        }
+        }*/
 
-        System.out.println(user.toString());
-        user = this.userRepository.save(user);
-        System.out.println(user.toString());
-        userRepository.save(user);
         return "redirect:/login";
     }
 }
